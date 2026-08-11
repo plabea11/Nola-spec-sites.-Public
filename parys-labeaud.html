@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parys Labeaud — Web Design &amp; AI SEO</title>
+<meta name="description" content="Web designer and AI SEO specialist working between New Orleans and New York. Web design, AI search visibility, and AI customer service integration for small businesses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,450&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#ffffff;
+    --ink-2:#f4f5f7;
+    --paper:#14181c;
+    --paper-dim:#5b626b;
+    --brass:#2f66e0;
+    --brass-bright:#4f7fff;
+    --patina:#3a3f47;
+    --patina-bright:#5b626b;
+    --line: rgba(47,102,224,0.16);
+    --hero-text:#f5f6f8;
+    --hero-text-dim:#c7cbd2;
+    --max: 1140px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:450;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:0.72rem;
+    color:var(--brass);
+  }
+  a{color:inherit;}
+  img,video{max-width:100%;display:block;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
+  @media(max-width:640px){ .wrap{padding:0 20px;} }
+
+  :focus-visible{ outline:2px solid var(--brass-bright); outline-offset:3px; }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:22px 0;
+    transition:background 0.4s ease, padding 0.4s ease, border-color 0.4s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.solid{
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(8px);
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+  }
+  header .wrap{display:flex; align-items:center; justify-content:space-between;}
+  .brand{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.85rem;
+    letter-spacing:0.08em;
+    text-decoration:none;
+    color:var(--hero-text);
+    transition:color 0.3s ease;
+  }
+  header.solid .brand{ color:var(--paper); }
+  .brand span{color:var(--brass-bright);}
+  nav.links{display:flex; gap:32px; align-items:center;}
+  nav.links a{
+    text-decoration:none;
+    font-size:0.88rem;
+    color:var(--hero-text-dim);
+    transition:color 0.25s ease;
+  }
+  header.solid nav.links a{ color:var(--paper-dim); }
+  nav.links a:hover{color:var(--brass-bright);}
+  .nav-cta{
+    border:1px solid var(--brass-bright);
+    padding:9px 18px !important;
+    border-radius:2px;
+    color:var(--brass-bright) !important;
+  }
+  .nav-cta:hover{ background:var(--brass); color:#fff !important; border-color:var(--brass); }
+  .menu-btn{display:none; background:none; border:none; color:var(--hero-text); cursor:pointer;}
+  header.solid .menu-btn{ color:var(--paper); }
+  @media(max-width:800px){
+    nav.links{
+      position:fixed; top:0; right:0; height:100vh; width:min(78vw,320px);
+      background:var(--ink-2); flex-direction:column; justify-content:center;
+      align-items:flex-start; padding:0 40px; gap:26px;
+      transform:translateX(100%); transition:transform 0.35s ease;
+      border-left:1px solid var(--line);
+    }
+    nav.links.open{transform:translateX(0);}
+    nav.links a{ color:var(--paper-dim); }
+    .menu-btn{display:block; z-index:110;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; min-height:100svh; display:flex; align-items:flex-end;
+    overflow:hidden; padding-bottom:90px;
+  }
+  .hero-media{ position:absolute; inset:0; z-index:0; }
+  .hero-media video{
+    width:100%; height:100%; object-fit:cover;
+    filter:grayscale(35%) brightness(0.55) contrast(1.15);
+  }
+  .hero-media::after{
+    content:'';
+    position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, rgba(11,13,15,0.55) 0%, rgba(11,13,15,0.35) 40%, rgba(11,13,15,0.92) 100%),
+      linear-gradient(90deg, rgba(11,13,15,0.55) 0%, transparent 45%);
+  }
+  .scan{
+    position:absolute; left:0; right:0; height:2px; top:0;
+    background:linear-gradient(90deg, transparent, var(--brass-bright), transparent);
+    opacity:0.85; z-index:1;
+    animation:sweep 2.6s ease-out 0.3s 1;
+  }
+  @keyframes sweep{
+    0%{ top:0; opacity:0; }
+    10%{ opacity:0.9; }
+    90%{ opacity:0.6; }
+    100%{ top:100%; opacity:0; }
+  }
+  .hero-content{ position:relative; z-index:2; width:100%; }
+  .hero-content .wrap{ max-width:800px; margin:0; padding-left:28px; }
+  .hero h1{
+    font-size:clamp(2.4rem, 6vw, 4.4rem);
+    color:var(--hero-text);
+    line-height:1.05;
+  }
+  .hero h1 em{ font-style:italic; color:var(--brass-bright); }
+  .hero p.lede{
+    margin-top:22px; max-width:520px;
+    color:var(--hero-text-dim); font-size:1.08rem;
+  }
+  .hero-actions{ display:flex; gap:16px; margin-top:34px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.82rem;
+    letter-spacing:0.05em; text-transform:uppercase;
+    padding:15px 26px; text-decoration:none; border-radius:2px;
+    transition:all 0.25s ease; cursor:pointer; border:1px solid transparent;
+  }
+  .btn-primary{ background:var(--brass); color:#fff; }
+  .btn-primary:hover{ background:var(--brass-bright); transform:translateY(-1px); }
+  .btn-ghost{ border-color:var(--hero-text-dim); color:var(--hero-text); }
+  .btn-ghost:hover{ border-color:var(--hero-text); }
+
+  .hero-meta{
+    position:absolute; right:28px; bottom:36px; z-index:2;
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem;
+    color:var(--hero-text-dim); text-align:right; display:none;
+  }
+  @media(min-width:900px){ .hero-meta{ display:block; } }
+  .pulse-wrap{ display:inline-flex; align-items:center; gap:8px; }
+  .pulse{
+    position:relative; width:7px; height:7px; border-radius:50%; background:var(--brass-bright);
+  }
+  .pulse::after{
+    content:''; position:absolute; inset:-6px; border-radius:50%;
+    border:1px solid var(--brass-bright); opacity:0.7;
+    animation:ping 2s ease-out infinite;
+  }
+  @keyframes ping{ 0%{transform:scale(0.5); opacity:0.8;} 100%{transform:scale(2.4); opacity:0;} }
+
+  @media (prefers-reduced-motion: reduce){
+    .scan{ animation:none; display:none; }
+    .pulse::after{ animation:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  /* ---------- BACKGROUND STRIP ---------- */
+  .background-strip{ padding:36px 0; border-bottom:1px solid var(--line); }
+  .background-strip .wrap{ text-align:center; }
+  .bg-label{ display:block; margin-bottom:16px; }
+  .wordmarks{ display:flex; align-items:center; justify-content:center; gap:24px; flex-wrap:wrap; }
+  .wordmark{
+    font-family:'Fraunces', serif; font-weight:450; font-style:italic;
+    font-size:1.4rem; color:var(--paper-dim); letter-spacing:0.01em;
+  }
+  .wm-divider{ width:1px; height:22px; background:var(--line); }
+  @media(max-width:500px){ .wm-divider{ display:none; } }
+
+  /* ---------- WHY / MANIFESTO ---------- */
+  .why-section{ padding:90px 0; background:var(--ink-2); }
+  .why-block{ max-width:760px; }
+  .why-block h2{ font-size:clamp(1.9rem,3.6vw,2.7rem); margin-top:14px; color:var(--paper); }
+  .why-block p{ color:var(--paper-dim); margin-top:20px; font-size:1.08rem; line-height:1.65; }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{ padding:110px 0; position:relative; }
+  @media(max-width:640px){ section{ padding:76px 0; } }
+  .section-head{ max-width:640px; margin-bottom:56px; }
+  .section-head h2{ font-size:clamp(1.8rem,3.4vw,2.6rem); margin-top:12px; color:var(--paper); }
+  .section-head p{ color:var(--paper-dim); margin-top:16px; font-size:1.02rem; }
+
+  .divider{ height:1px; background:var(--line); border:none; margin:0; }
+
+  /* corner-bracket signature */
+  .bracket{
+    position:relative; border:1px solid rgba(20,24,28,0.1);
+    background:var(--ink-2);
+  }
+  .bracket::before, .bracket::after{
+    content:''; position:absolute; width:16px; height:16px;
+    border-color:var(--brass); border-style:solid; opacity:0.85;
+  }
+  .bracket::before{ top:-1px; left:-1px; border-width:2px 0 0 2px; }
+  .bracket::after{ bottom:-1px; right:-1px; border-width:0 2px 2px 0; }
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--line); }
+  @media(max-width:900px){ .services-grid{ grid-template-columns:1fr; } }
+  .service-card{ padding:38px 32px; }
+  .service-card-highlight{ background:var(--ink-2); }
+  .service-card .num{ font-family:'IBM Plex Mono',monospace; color:var(--brass); font-size:0.78rem; }
+  .service-card h3{ font-size:1.4rem; margin-top:18px; color:var(--paper); }
+  .service-card p{ color:var(--paper-dim); margin-top:14px; font-size:0.96rem; }
+  .service-card .tag-row{ margin-top:20px; display:flex; gap:8px; flex-wrap:wrap; }
+  .tag{
+    font-family:'IBM Plex Mono',monospace; font-size:0.68rem; letter-spacing:0.04em;
+    color:var(--paper-dim); border:1px solid rgba(20,24,28,0.14);
+    padding:4px 9px; border-radius:2px; text-transform:uppercase;
+  }
+  .tag.ai{ color:var(--brass); border-color:rgba(47,102,224,0.35); display:inline-flex; align-items:center; gap:6px; }
+
+  .custom-note{
+    margin-top:22px; border:1px solid rgba(47,102,224,0.4);
+    background:rgba(47,102,224,0.07);
+    border-radius:3px; padding:18px 20px;
+  }
+  .custom-note .eyebrow{ margin-bottom:6px; }
+  .custom-note p:nth-of-type(2){ color:var(--paper-dim); font-size:0.88rem; margin:0 0 16px; }
+  .btn-small{ padding:10px 18px; font-size:0.74rem; }
+
+  /* ---------- PROCESS ---------- */
+  .process-list{ display:grid; grid-template-columns:repeat(3,1fr); gap:40px; }
+  @media(max-width:800px){ .process-list{ grid-template-columns:1fr; gap:36px; } }
+  .process-item .step{
+    font-family:'Fraunces',serif; font-size:2.6rem; color:var(--brass); opacity:0.55; line-height:1;
+  }
+  .process-item h3{ font-size:1.2rem; margin-top:14px; color:var(--paper); }
+  .process-item p{ color:var(--paper-dim); margin-top:10px; font-size:0.94rem; }
+
+  /* ---------- ABOUT ---------- */
+  .about{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:64px; align-items:start; }
+  @media(max-width:850px){ .about{ grid-template-columns:1fr; gap:36px; } }
+  .about-copy p{ color:var(--paper-dim); margin-top:16px; font-size:1rem; }
+  .about-copy p strong{ color:var(--paper); font-weight:500; }
+  .credential-list{ list-style:none; margin:26px 0 0; padding:0; display:flex; flex-direction:column; gap:14px; }
+  .credential-list li{
+    display:flex; align-items:baseline; gap:14px;
+    font-family:'IBM Plex Mono',monospace; font-size:0.8rem; color:var(--paper-dim);
+    border-bottom:1px solid var(--line); padding-bottom:14px;
+  }
+  .credential-list li b{ color:var(--paper); font-weight:500; font-family:'Inter',sans-serif; font-size:0.92rem; min-width:150px; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-wrap{ display:grid; grid-template-columns:1fr 1.2fr; gap:64px; }
+  @media(max-width:850px){ .contact-wrap{ grid-template-columns:1fr; gap:40px; } }
+  .contact-info h2{ font-size:clamp(1.8rem,3.4vw,2.4rem); }
+  .contact-info p{ color:var(--paper-dim); margin-top:16px; max-width:380px; }
+  .direct-email{
+    display:inline-block; margin-top:28px; font-family:'IBM Plex Mono',monospace;
+    color:var(--brass-bright); text-decoration:none; font-size:0.95rem; border-bottom:1px solid var(--brass);
+    padding-bottom:2px;
+  }
+  form{ padding:36px; }
+  .field{ margin-bottom:20px; }
+  .field label{
+    display:block; font-family:'IBM Plex Mono',monospace; font-size:0.72rem;
+    text-transform:uppercase; letter-spacing:0.08em; color:var(--paper-dim); margin-bottom:8px;
+  }
+  .field input, .field textarea, .field select{
+    width:100%; background:#ffffff; border:1px solid rgba(20,24,28,0.16);
+    color:var(--paper); font-family:'Inter',sans-serif; font-size:0.96rem;
+    padding:13px 14px; border-radius:2px; transition:border-color 0.2s ease;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus{ border-color:var(--brass); }
+  .field textarea{ min-height:110px; resize:vertical; }
+  .radio-row{ display:flex; flex-wrap:wrap; gap:10px; }
+  .radio-row label{
+    display:flex; align-items:center; gap:8px; font-family:'Inter',sans-serif;
+    text-transform:none; letter-spacing:0; font-size:0.88rem; color:var(--paper);
+    border:1px solid rgba(20,24,28,0.16); padding:9px 14px; border-radius:2px; cursor:pointer;
+    transition:border-color 0.2s ease;
+  }
+  .radio-row input{ accent-color:var(--brass); width:auto; }
+  .radio-row label:has(input:checked){ border-color:var(--brass); color:var(--brass); }
+  .submit-row{ display:flex; align-items:center; gap:18px; margin-top:8px; flex-wrap:wrap; }
+  .form-note{ font-size:0.78rem; color:var(--paper-dim); }
+  #form-status{ font-size:0.85rem; font-family:'IBM Plex Mono',monospace; }
+  #form-status.ok{ color:#1a8f5c; }
+  #form-status.err{ color:#c9724a; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ padding:50px 0 40px; border-top:1px solid var(--line); }
+  footer .wrap{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+  footer p{ margin:0; font-family:'IBM Plex Mono',monospace; font-size:0.75rem; color:var(--paper-dim); }
+  footer a{ text-decoration:none; }
+
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  @media (prefers-reduced-motion: reduce){ .reveal{ opacity:1; transform:none; transition:none; } }
+</style>
+</head>
+<body>
+
+<header id="site-header">
+  <div class="wrap">
+    <a href="#home" class="brand">PARYS <span>LABEAUD</span></a>
+    <button class="menu-btn" id="menu-btn" aria-label="Toggle menu" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="links" id="nav-links">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#process">Process</a>
+      <a href="#contact" class="nav-cta">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-media">
+    <div class="scan" aria-hidden="true"></div>
+    <video autoplay muted loop playsinline poster="https://assets.mixkit.co/wotgbse9mf0j0g785reeyxg75nh2">
+      <source src="https://assets.mixkit.co/bw11pkbcrscoubfr91hdume8u62o" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-content">
+    <div class="wrap">
+      <p class="eyebrow">Web Design · AI Search Visibility</p>
+      <h1>Built to be found.<br>By people <em>and</em> AI.</h1>
+      <p class="lede">Custom websites and AI-ready search strategy for small businesses that are ready to grow, built between New Orleans and New York.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Start a project →</a>
+        <a href="#services" class="btn btn-ghost">See what I offer</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-meta">
+    <div class="pulse-wrap"><span class="pulse"></span> visible to AI search</div>
+  </div>
+</section>
+
+<section class="background-strip">
+  <div class="wrap">
+    <p class="eyebrow bg-label">Background includes</p>
+    <div class="wordmarks">
+      <span class="wordmark">Disney</span>
+      <span class="wm-divider" aria-hidden="true"></span>
+      <span class="wordmark">Goldman Sachs</span>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="why-section">
+  <div class="wrap">
+    <div class="why-block reveal">
+      <p class="eyebrow">Approach</p>
+      <h2>Design first. Visibility second.</h2>
+      <p>I work at the intersection of design and visibility. The foundation is always the site itself: fast, clearly built, and easy to navigate, because no amount of search or AI visibility matters if people land on a page that loses them. Once that's right, the second layer is making sure the site performs, in traditional search, and in the AI tools now shaping how people find and vet businesses before they ever click through.</p>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">What I do</p>
+      <h2>Three ways to move your business online.</h2>
+      <p>Most small businesses only need one of these to start. Some need all three. I'll help you figure out which.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="services-grid bracket reveal">
+      <div class="service-card">
+        <p class="num">01</p>
+        <h3>Web Design &amp; Development</h3>
+        <p>A custom site built around your business, not a template. Fast, mobile-first, and built to turn visitors into customers, not just look nice.</p>
+        <div class="tag-row"><span class="tag">Custom design</span><span class="tag">Mobile-first</span><span class="tag">Fast load times</span></div>
+      </div>
+      <div class="service-card">
+        <p class="num">02</p>
+        <h3>SEO, including AI SEO</h3>
+        <p>I don't just optimize for Google. I structure your content so AI tools like ChatGPT, Perplexity, and Google's AI Overviews can find you and recommend you, before a searcher ever sees a list of blue links.</p>
+        <div class="tag-row"><span class="tag">Local SEO</span><span class="tag ai"><span class="pulse-wrap"><span class="pulse"></span></span>AI &amp; GEO</span></div>
+      </div>
+      <div class="service-card service-card-highlight">
+        <p class="num">03</p>
+        <h3>AI for Your Business</h3>
+        <p>AI assistants that answer customer questions, take bookings, or triage requests around the clock, plus workflow automation that clears out the busywork on your team's plate.</p>
+        <div class="tag-row"><span class="tag">AI chat support</span><span class="tag">Workflow automation</span></div>
+        <div class="custom-note">
+          <p class="eyebrow">Custom package</p>
+          <p>Every business's workflow is different, this is scoped and priced around what you actually need, not a fixed plan.</p>
+          <a href="#contact" class="btn btn-primary btn-small">Build →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="about">
+  <div class="wrap">
+    <div class="about">
+      <div class="reveal">
+        <p class="eyebrow">About</p>
+        <h2>A corporate background, an independent eye.</h2>
+      </div>
+      <div class="about-copy reveal">
+        <p>I'm Parys Labeaud, a web designer and AI SEO specialist working between New Orleans and New York. <strong>My background includes corporate design and systems roles at companies including Disney and Goldman Sachs,</strong> where I picked up what enterprise-level standards for design, structure, and attention to detail actually look like in practice.</p>
+        <p>I bring that same standard to small businesses that don't usually get access to it: restaurants, cafes, and shops that deserve a site as good as their product, and a search presence that keeps up with how people actually look for things now.</p>
+        <ul class="credential-list">
+          <li><b>Background</b> Corporate design &amp; systems experience, including Disney and Goldman Sachs</li>
+          <li><b>Focus</b> Small business web design, local SEO, and AI search visibility</li>
+          <li><b>Working from</b> New Orleans &amp; New York</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">How it works</p>
+      <h2>Three steps, start to launch.</h2>
+    </div>
+    <div class="process-list">
+      <div class="process-item reveal">
+        <p class="step">01</p>
+        <h3>Research</h3>
+        <p>I learn your business first, your story, your menu or services, your customers, before writing a single line of code.</p>
+      </div>
+      <div class="process-item reveal">
+        <p class="step">02</p>
+        <h3>Build</h3>
+        <p>A working, live preview goes up fast, so you can see and share the real thing, not a mockup.</p>
+      </div>
+      <div class="process-item reveal">
+        <p class="step">03</p>
+        <h3>Launch &amp; grow</h3>
+        <p>Once it's live, we talk SEO, AI visibility, and whether ongoing support makes sense for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-wrap">
+      <div class="contact-info reveal">
+        <p class="eyebrow">Get in touch</p>
+        <h2>Tell me about your business.</h2>
+        <p>Whether you need a new site, better search visibility, or an AI assistant handling customer questions, send a few details and I'll follow up personally.</p>
+        <a class="direct-email" href="mailto:paryslabeaud@gmail.com">paryslabeaud@gmail.com</a>
+      </div>
+
+      <form id="contact-form" class="bracket reveal" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="field">
+          <label for="business">Business name</label>
+          <input type="text" id="business" name="business">
+        </div>
+        <div class="field">
+          <label>What are you interested in?</label>
+          <div class="radio-row">
+            <label><input type="radio" name="interest" value="Web Design" checked> Web design</label>
+            <label><input type="radio" name="interest" value="AI SEO"> AI &amp; SEO</label>
+            <label><input type="radio" name="interest" value="AI Integration"> AI integration</label>
+            <label><input type="radio" name="interest" value="Not sure yet"> Not sure yet</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell me a bit about your business and what you're looking for."></textarea>
+        </div>
+        <div class="submit-row">
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <span id="form-status"></span>
+        </div>
+        <p class="form-note">Sent directly to my inbox. I usually reply within a day or two.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© <span id="year"></span> Parys Labeaud · New Orleans &amp; New York</p>
+    <p><a href="mailto:paryslabeaud@gmail.com">paryslabeaud@gmail.com</a></p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // header solid on scroll
+  const header = document.getElementById('site-header');
+  const onScroll = () => header.classList.toggle('solid', window.scrollY > 40);
+  document.addEventListener('scroll', onScroll);
+  onScroll();
+
+  // mobile menu
+  const menuBtn = document.getElementById('menu-btn');
+  const navLinks = document.getElementById('nav-links');
+  menuBtn.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', false);
+  }));
+
+  // reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+
+  // contact form: submit via fetch to Formspree so we can show inline status
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('form-status');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    status.textContent = 'Sending…';
+    status.className = '';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        status.textContent = 'Message sent. Talk soon!';
+        status.className = 'ok';
+        form.reset();
+      } else {
+        throw new Error('Form not connected yet');
+      }
+    } catch (err) {
+      status.textContent = 'Form isn\'t connected yet, email me directly instead.';
+      status.className = 'err';
+    }
+  });
+</script>
+
+</body>
+</html>
